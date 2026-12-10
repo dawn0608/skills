@@ -7,7 +7,6 @@
 | [agent-browser](agent-browser/SKILL.md) | 用浏览器执行网页交互、截图和测试，通过本机 `agent-browser` CLI 按需加载与版本匹配的指南。 |
 | [opencli-browser](opencli-browser/SKILL.md) | 通过 OpenCLI 操作你已登录的真实 Chrome：绑定当前标签页、检查页面、点击填表、抓取接口证据，以及管理标签页、标签组和窗口。 |
 | [web-reverse](web-reverse/SKILL.md) | 复现网页数据请求，交付可独立运行的 Python HTTP 爬虫和原始响应样例。 |
-| [imagegen](imagegen/SKILL.md) | 通过阿里云百炼 `qwen-image-3.0-pro` 生成或编辑位图图像：文生图、按指令编辑、1–3 张参考图融合。 |
 | [find-skills](find-skills/SKILL.md) | 通过 `npx skills` 检索、安装和更新开放技能生态中的技能；浏览 [skills.sh](https://skills.sh/) 并按安装量与来源筛选。 |
 | [skill-creator](skill-creator/SKILL.md) | 来自 [anthropics/skills](https://github.com/anthropics/skills)，创建、修改和评估技能；脚本依赖 PyYAML，评估与描述优化依赖 Claude Code CLI（`claude -p`）。 |
 
