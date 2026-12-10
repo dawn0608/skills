@@ -7,9 +7,6 @@
     "origin": "third-party",
     "repository": "https://github.com/jackwener/opencli"
   },
-  "ui-taste/SKILL.md": {
-    "origin": "third-party"
-  },
   "web-reverse/SKILL.md": {
     "origin": "self"
   },
@@ -21,14 +18,6 @@
     "repository": "https://github.com/vercel-labs/skills"
   },
   "skill-creator/SKILL.md": {
-    "origin": "third-party",
-    "repository": "https://github.com/anthropics/skills"
-  },
-  "doc-coauthoring/SKILL.md": {
-    "origin": "third-party",
-    "repository": "https://github.com/anthropics/skills"
-  },
-  "mcp-builder/SKILL.md": {
     "origin": "third-party",
     "repository": "https://github.com/anthropics/skills"
   }
