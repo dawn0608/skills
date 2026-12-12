@@ -1,6 +1,9 @@
 * text=auto eol=lf
+agent-browser/** -text
 docx/** -text
+find-skills/** -text
+opencli-browser/** -text
 pdf/** -text
 pptx/** -text
-xlsx/** -text
 skill-creator/** -text
+xlsx/** -text

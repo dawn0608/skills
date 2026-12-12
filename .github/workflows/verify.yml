@@ -16,5 +16,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Verify Anthropic upstream skills and provenance
-        run: node .github/scripts/sync-anthropic-skills.mjs --check
+      - name: Verify third-party skills and provenance
+        run: node .github/scripts/sync-third-party-skills.mjs --check

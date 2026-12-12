@@ -18,5 +18,5 @@
 
 ## 验证与推送
 
-- 技能变更检查 `SKILL.md` 的元数据、说明和引用路径；来自 `anthropics/skills` 的技能（`docx`、`pdf`、`pptx`、`xlsx`、`skill-creator`）统一通过 `node .github/scripts/sync-anthropic-skills.mjs` 同步并以 `--check` 校验，不手改 `.github/upstream-anthropic.json` 哈希。
+- 技能变更检查 `SKILL.md` 的元数据、说明和引用路径；所有在 `.provenance.json` 中标记为 `third-party` 的第三方技能统一通过 `node .github/scripts/sync-third-party-skills.mjs` 同步并以 `--check` 校验，不手改 `.github/upstream-lock.json` 哈希。
 - 主分支无上游时，首次推送到 `origin` 的同名主分支并建立跟踪关系。

@@ -1,0 +1,41 @@
+name: sync-third-party-skills
+on:
+  schedule:
+    - cron: '15 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Sync all third-party skills from upstream
+        id: sync
+        run: |
+          out=$(node .github/scripts/sync-third-party-skills.mjs)
+          echo "$out"
+          echo "summary=$out" >> "$GITHUB_OUTPUT"
+      - name: Verify synced skills
+        run: node .github/scripts/sync-third-party-skills.mjs --check
+      - name: Commit and push updates to main
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "All third-party skills are already up to date."
+            exit 0
+          fi
+          changed=$(git status --porcelain | awk '{print $2}' | cut -d/ -f1 | grep -v '^\.' | sort -u | paste -sd '、' -)
+          msg="chore: 自动同步第三方技能"
+          if [[ -n "$changed" ]]; then
+            msg="chore: 自动同步第三方技能（${changed}）"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "$msg"
+          git push origin HEAD:main

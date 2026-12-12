@@ -17,7 +17,7 @@
 ## 多工具共享与上游同步
 
 - 本仓库直接克隆至 `~/.agents/skills` 后，**Antigravity CLI** 与 **DeepSeek Harness** 原生读取，**Claude Code** 通过目录链接（macOS：`ln -s ~/.agents/skills ~/.claude/skills`；Windows PowerShell：`New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills" -Target "$env:USERPROFILE\.agents\skills"`）共享同一份技能。
-- `docx`、`pdf`、`pptx`、`xlsx` 与 `skill-creator` 统一通过 `.github/scripts/sync-anthropic-skills.mjs` 从 [anthropics/skills](https://github.com/anthropics/skills) 同步并校验（手动同步运行 `node .github/scripts/sync-anthropic-skills.mjs`，校验运行 `--check`）；GitHub Actions 每周一自动检测上游更新。
+- 所有在 `.provenance.json` 中标记为 `third-party` 的非自建技能均由 `.github/scripts/sync-third-party-skills.mjs` 统一从各自上游仓库同步并校验（手动同步运行 `node .github/scripts/sync-third-party-skills.mjs`，校验运行 `--check`）；GitHub Actions 每周一自动检查并将有变更的第三方技能直接推送到 `main`，自建技能不受影响。
 
 ## 使用示例
 
