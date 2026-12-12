@@ -1,0 +1,59 @@
+name: sync-anthropic-skills
+on:
+  schedule:
+    - cron: '15 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check upstream commit
+        id: check
+        run: |
+          pinned=$(jq -r .commit .github/upstream-anthropic.json)
+          latest=$(git ls-remote https://github.com/anthropics/skills.git refs/heads/main | cut -f1)
+          echo "pinned=$pinned" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          if [[ "$latest" != "$pinned" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Sync skills from anthropics/skills
+        if: steps.check.outputs.changed == 'true'
+        run: node .github/scripts/sync-anthropic-skills.mjs --ref "${{ steps.check.outputs.latest }}"
+      - name: Open or update pull request
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No tracked changes after sync."
+            exit 0
+          fi
+          branch="chore/sync-anthropic-skills"
+          short="${{ steps.check.outputs.latest }}"
+          short="${short:0:7}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add docx pdf pptx xlsx skill-creator .provenance.json .github/upstream-anthropic.json
+          git commit -m "chore: 同步 anthropics/skills 至 ${short}"
+          git push -f origin "$branch"
+          title="chore: 同步 anthropics/skills 至 ${short}"
+          body="自动检测到 [anthropics/skills](https://github.com/anthropics/skills) 上游更新（\`${{ steps.check.outputs.pinned }}\` → \`${{ steps.check.outputs.latest }}\`），已同步 \`docx\`、\`pdf\`、\`pptx\`、\`xlsx\` 与 \`skill-creator\`。"
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$existing" ]]; then
+            gh pr edit "$existing" --title "$title" --body "$body"
+          else
+            if ! gh pr create --base main --head "$branch" --title "$title" --body "$body"; then
+              echo "::warning::分支 ${branch} 已推送，但当前仓库未开启 'Allow GitHub Actions to create and approve pull requests'，请手动创建 PR 或在仓库设置开启权限。"
+            fi
+          fi

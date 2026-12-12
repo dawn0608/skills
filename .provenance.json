@@ -17,5 +17,21 @@
   "skill-creator/SKILL.md": {
     "origin": "third-party",
     "repository": "https://github.com/anthropics/skills"
+  },
+  "docx/SKILL.md": {
+    "origin": "third-party",
+    "repository": "https://github.com/anthropics/skills"
+  },
+  "pdf/SKILL.md": {
+    "origin": "third-party",
+    "repository": "https://github.com/anthropics/skills"
+  },
+  "pptx/SKILL.md": {
+    "origin": "third-party",
+    "repository": "https://github.com/anthropics/skills"
+  },
+  "xlsx/SKILL.md": {
+    "origin": "third-party",
+    "repository": "https://github.com/anthropics/skills"
   }
 }
