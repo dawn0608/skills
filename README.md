@@ -16,8 +16,12 @@
 
 ## 多工具共享与上游同步
 
-- 本仓库直接克隆至 `~/.agents/skills` 后，**Antigravity CLI** 与 **DeepSeek Harness** 原生读取，**Claude Code** 通过目录链接（macOS：`ln -s ~/.agents/skills ~/.claude/skills`；Windows PowerShell：`New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills" -Target "$env:USERPROFILE\.agents\skills"`）共享同一份技能。
-- 所有在 `.provenance.json` 中标记为 `third-party` 的非自建技能均由 `.github/scripts/sync-third-party-skills.mjs` 统一从各自上游仓库同步并校验（手动同步运行 `node .github/scripts/sync-third-party-skills.mjs`，校验运行 `--check`）；GitHub Actions 每周一自动检查并将有变更的第三方技能直接推送到 `main`，自建技能不受影响。
+- **默认目录与链接规则**：所有跨工具共享技能默认统一克隆在 **`~/.agents/skills`** 作为唯一来源，不复制重复副本：
+  - **Antigravity CLI** 与 **DeepSeek Harness**：原生自动加载 `~/.agents/skills`。
+  - **Claude Code 及其他无法自动加载 `~/.agents/skills` 的工具**：在对应工具的 skills 目录位置建立链接指向 `~/.agents/skills`——
+    - **macOS（软链）**：`ln -s "$HOME/.agents/skills" "<工具 skills 目录>"`（例如 Claude Code 为 `"$HOME/.claude/skills"`）；
+    - **Windows PowerShell 7（目录 Junction，无需管理员权限）**：`New-Item -ItemType Junction -Path "<工具 skills 目录>" -Target "$env:USERPROFILE\.agents\skills"`（例如 Claude Code 为 `"$env:USERPROFILE\.claude\skills"`）；若需链接单个文件则使用 `New-Item -ItemType HardLink`。
+- **上游自动同步**：所有在 `.provenance.json` 中标记为 `third-party` 的非自建技能均由 `.github/scripts/sync-third-party-skills.mjs` 统一从各自上游仓库同步并校验（手动同步运行 `node .github/scripts/sync-third-party-skills.mjs`，校验运行 `--check`）；GitHub Actions 每周一自动检查并将有变更的第三方技能直接推送到 `main`，自建技能不受影响。
 
 ## 使用示例
 
