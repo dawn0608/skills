@@ -223,8 +223,8 @@
       }
     },
     "https://github.com/jackwener/opencli": {
-      "commit": "249b403e4ba5f3fd899fa94f8571237e4b9afcbf",
-      "date": "2026-12-10T03:56:46+08:00",
+      "commit": "39f6019a7287977ab3f677a05f187cbc99c86c83",
+      "date": "2026-12-14T09:16:39+08:00",
       "skills": [
         "opencli-browser"
       ],
@@ -233,7 +233,7 @@
       },
       "files": {
         "opencli-browser/LICENSE": "0210b8b66cf00358242cb921ba2be3a46dfe0190159b1b952388a3880ce1ff54",
-        "opencli-browser/SKILL.md": "051f2bb426aa287d4e821c7af1ade344a2996c59330cc1046aac2ae782adf03f"
+        "opencli-browser/SKILL.md": "dd23a52d06fa428b992fcf1df8b4fa87a7cd20f96a405824e7b4e9ca95c89ae3"
       }
     },
     "https://github.com/vercel-labs/agent-browser": {
